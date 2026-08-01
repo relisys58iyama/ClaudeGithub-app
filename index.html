@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ivan Mijačević — Composer · Choreographer · Performer · Educator</title>
+    <meta name="description" content="Ivan Mijačević — composer, choreographer, performer and educator. Creator of Terpsichorean Sonics." />
+  </head>
+  <body>
+    <div id="grain"></div>
+
+    <div id="preloader">
+      <span id="preloader-word">IVAN MIJAČEVIĆ</span>
+    </div>
+
+    <nav id="nav">
+      <a href="#top" class="nav-mark">IM</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#pillars">Practice</a>
+        <a href="#finale">Contact</a>
+      </div>
+    </nav>
+
+    <main id="app">
+      <!-- HERO -->
+      <section id="hero" aria-label="Intro">
+        <div id="hero-pin">
+          <canvas id="hero-canvas"></canvas>
+          <div class="hero-vignette"></div>
+
+          <div class="hero-copy">
+            <h1 id="hero-title" aria-label="Ivan Mijačević">
+              <span class="line" data-line="1">IVAN</span>
+              <span class="line" data-line="2">MIJAČEVIĆ</span>
+            </h1>
+            <p id="hero-subtitle">
+              <span>Composer.</span>
+              <span>Choreographer.</span>
+              <span>Performer&nbsp;and&nbsp;Educator.</span>
+            </p>
+          </div>
+
+          <div class="scroll-cue">
+            <span>Scroll</span>
+            <i></i>
+          </div>
+        </div>
+
+        <div id="stats" aria-label="Career statistics">
+          <div class="stat">
+            <span class="stat-num" data-target="20" data-suffix="+">0</span>
+            <span class="stat-label">Years&nbsp;of&nbsp;Practice</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="50" data-suffix="+">0</span>
+            <span class="stat-label">Productions&nbsp;Staged</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="16" data-suffix="">0</span>
+            <span class="stat-label">Countries&nbsp;Toured</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="1000" data-suffix="+">0</span>
+            <span class="stat-label">Performers&nbsp;Trained</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREE PILLARS -->
+      <section id="pillars" aria-label="Practice">
+        <div id="pillars-pin">
+          <div class="scene-bg" id="builder-bg" style="background-image:url(/assets/ivan-source.png)"></div>
+          <div class="scene-overlay"></div>
+
+          <div class="pillars-copy">
+            <span class="eyebrow">The Practice</span>
+            <p class="pillar-line" data-pillar="1">Since the early 2000s, Ivan has developed</p>
+            <p class="pillar-line pillar-line--em" data-pillar="2">Terpsichorean&nbsp;Sonics —</p>
+            <p class="pillar-line" data-pillar="3">an embodied system concerned with the relationships between music, sound, movement and dance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" aria-label="Selected work">
+        <div class="scene-bg" id="closer-bg" style="background-image:url(/assets/ivan-source.png)"></div>
+        <div class="scene-overlay scene-overlay--work"></div>
+
+        <div class="work-inner">
+          <span class="eyebrow eyebrow--light">Selected Work</span>
+          <h2 class="section-title">WORK</h2>
+
+          <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-index">01</div>
+              <h3>Awaiting&nbsp;Resonance</h3>
+              <p>A durational sound-movement installation exploring the stillness before sound becomes gesture.</p>
+              <span class="work-card-cta">View project →</span>
+            </article>
+
+            <article class="work-card">
+              <div class="work-card-index">02</div>
+              <h3>Absolute&nbsp;B</h3>
+              <p>A kinetic dance-theatre work interrogating certainty through the moving body.</p>
+              <span class="work-card-cta">View project →</span>
+            </article>
+
+            <article class="work-card">
+              <div class="work-card-index">03</div>
+              <h3>Gravity — dance for local audience 3.5</h3>
+              <p>A site-responsive performance recalibrating gravity for the audience in the room.</p>
+              <span class="work-card-cta">View project →</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINALE -->
+      <section id="finale" aria-label="Contact">
+        <div class="finale-inner">
+          <h2 class="finale-title">JOIN&nbsp;US</h2>
+          <p class="finale-sub">New productions, residencies and collaborators — always in motion.</p>
+          <div class="finale-actions">
+            <a class="btn btn--primary" href="mailto:hello@ivanmijacevic.com">Get in Touch</a>
+            <a class="btn btn--ghost" href="https://www.youtube.com/@ivanmijacevic7162" target="_blank" rel="noopener">Watch the Reel</a>
+          </div>
+        </div>
+
+        <footer id="footer">
+          <span>© <span id="year"></span> Ivan Mijačević</span>
+          <div class="footer-links">
+            <a href="https://www.youtube.com/@ivanmijacevic7162" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
