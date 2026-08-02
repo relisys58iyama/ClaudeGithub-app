@@ -151,6 +151,10 @@ a {
 .scene-bg {
   position: absolute;
   inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center;
   background-size: cover;
   background-position: center;
   filter: grayscale(0.25) brightness(0.4) contrast(1.1);

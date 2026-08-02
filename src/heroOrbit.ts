@@ -1,13 +1,10 @@
 // Scroll-scrubbed hero visual. Draws a frame per scroll progress (0..1).
 //
-// Real footage swap-in: once the Kling "HERO ORBIT" clip exists, extract it to
-// numbered frames and drop a manifest at /public/assets/frames/hero/manifest.json:
-//   ffmpeg -i hero-orbit.mp4 -vf fps=24 public/assets/frames/hero/%03d.jpg
-//   { "count": 192, "pattern": "/assets/frames/hero/%03d.jpg" }
-// This module checks for that manifest first and switches to real frames
-// automatically — no other code changes needed.
+// Reads /assets/frames/hero/manifest.json for the real Kling HERO ORBIT frame
+// sequence when present, falling back to a procedural turntable effect over
+// the static photo if the manifest is missing.
 
-const PLACEHOLDER_IMAGE = '/assets/ivan-source.png'
+const PLACEHOLDER_IMAGE = '/assets/ivan-source.jpg'
 const MANIFEST_URL = '/assets/frames/hero/manifest.json'
 
 interface Manifest {
