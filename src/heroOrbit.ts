@@ -1,13 +1,10 @@
 // Scroll-scrubbed hero visual. Draws a frame per scroll progress (0..1).
 //
-// Real footage swap-in: once the Kling "HERO ORBIT" clip exists, extract it to
-// numbered frames and drop a manifest at /public/assets/frames/hero/manifest.json:
-//   ffmpeg -i hero-orbit.mp4 -vf fps=24 public/assets/frames/hero/%03d.jpg
-//   { "count": 192, "pattern": "/assets/frames/hero/%03d.jpg" }
-// This module checks for that manifest first and switches to real frames
-// automatically — no other code changes needed.
+// Reads /assets/frames/hero/manifest.json for the real Kling HERO ORBIT frame
+// sequence when present, falling back to a procedural turntable effect over
+// the static photo if the manifest is missing.
 
-const PLACEHOLDER_IMAGE = '/assets/ivan-source.png'
+const PLACEHOLDER_IMAGE = '/assets/ivan-source.jpg'
 const MANIFEST_URL = '/assets/frames/hero/manifest.json'
 
 interface Manifest {
@@ -25,6 +22,7 @@ export class HeroOrbit {
   private mode: 'loading' | 'procedural' | 'frames' = 'loading'
   private placeholderFiltered: HTMLCanvasElement | null = null
   private frames: HTMLImageElement[] = []
+  private lastDrawnFrame: HTMLImageElement | null = null
   private progress = 0
   private rafScheduled = false
 
@@ -42,6 +40,11 @@ export class HeroOrbit {
       const res = await fetch(MANIFEST_URL)
       if (res.ok) {
         const manifest: Manifest = await res.json()
+        // Resolves as soon as frame 0 is ready so the orbit can paint
+        // immediately, instead of blocking on all ~200 frames — that wait
+        // previously caused a jarring pop-in if the user scrolled early.
+        // The remaining frames keep loading in the background and each one
+        // repaints the canvas if it happens to match the current scroll spot.
         await this.loadFrames(manifest)
         this.mode = 'frames'
         this.draw()
@@ -78,17 +81,34 @@ export class HeroOrbit {
     })
   }
 
-  private async loadFrames(manifest: Manifest) {
-    const loaders = Array.from({ length: manifest.count }, (_, i) => {
-      const path = manifest.pattern.replace('%03d', String(i + 1).padStart(3, '0'))
-      return new Promise<HTMLImageElement>((resolve) => {
-        const img = new Image()
-        img.onload = () => resolve(img)
-        img.onerror = () => resolve(img)
+  private loadFrames(manifest: Manifest): Promise<void> {
+    const paths = Array.from({ length: manifest.count }, (_, i) =>
+      manifest.pattern.replace('%03d', String(i + 1).padStart(3, '0')),
+    )
+    this.frames = paths.map(() => new Image())
+
+    return new Promise((resolveFirstFrame) => {
+      let firstFrameSettled = false
+      paths.forEach((path, i) => {
+        const img = this.frames[i]
+        const onSettle = () => {
+          if (!firstFrameSettled) {
+            firstFrameSettled = true
+            resolveFirstFrame()
+          }
+          // A later frame may finish loading after the canvas already tried
+          // (and skipped) drawing it — repaint if it's still the one wanted.
+          const targetIdx = Math.min(
+            this.frames.length - 1,
+            Math.floor(this.progress * (this.frames.length - 1)),
+          )
+          if (i === targetIdx) this.draw()
+        }
+        img.onload = onSettle
+        img.onerror = onSettle
         img.src = path
       })
     })
-    this.frames = await Promise.all(loaders)
   }
 
   private resize() {
@@ -121,7 +141,14 @@ export class HeroOrbit {
 
     if (this.mode === 'frames' && this.frames.length) {
       const idx = Math.min(this.frames.length - 1, Math.floor(this.progress * (this.frames.length - 1)))
-      this.drawCover(this.frames[idx])
+      const target = this.frames[idx]
+      // Hold the last successfully drawn frame instead of flashing to a bare
+      // background whenever the scroll-targeted frame hasn't loaded yet.
+      const toDraw = target.naturalWidth ? target : this.lastDrawnFrame
+      if (toDraw) {
+        this.drawCover(toDraw)
+        this.lastDrawnFrame = toDraw
+      }
       this.rimLight(this.progress)
       return
     }
