@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA STUDIO_ Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Colors */
+  --ink:    #0D0D0D;
+  --paper:  #FFFFFF;
+  --acid:   #CCFF00;
+  --hot:    #FF1F6E;
+  --smoke:  #F2F2F2;
+  --ash:    #999999;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Type Scale */
+  --t-hero: clamp(64px, 8vw, 120px);
+  --t-xl:   clamp(44px, 5.5vw, 72px);
+  --t-lg:   clamp(28px, 3.5vw, 48px);
+  --t-md:   clamp(18px, 2vw, 24px);
+  --t-sm:   clamp(13px, 1.2vw, 16px);
+  --t-xs:   clamp(10px, 0.9vw, 12px);
+
+  /* Spacing */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 40px;
+  --s-6: 64px;
+  --s-7: 96px;
+
+  /* Card */
+  --card-pad: 40px;
+  --card-radius: 0px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   SYSTEM PAGE LAYOUT
+   ============================================================ */
+.ds-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-5);
+}
+
+/* Section headers */
+.ds-section {
+  margin-bottom: var(--s-7);
+}
+
+.ds-section-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ash);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.ds-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #2a2a2a;
+}
+
+.ds-section-title {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  color: var(--paper);
+  margin-bottom: var(--s-5);
+}
+
+/* ============================================================
+   SYSTEM HEADER
+   ============================================================ */
+.ds-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: var(--s-5);
+  margin-bottom: var(--s-6);
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.ds-header-brand {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  color: var(--paper);
+}
+
+.ds-header-brand span { color: var(--acid); }
+
+.ds-header-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ash);
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   COLOR SYSTEM
+   ============================================================ */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--s-2);
+}
+
+.color-swatch {
+  border: 1px solid #1f1f1f;
+}
+
+.color-swatch-block {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--s-3);
+}
+
+.color-swatch-info {
+  padding: var(--s-3);
+  background: #111;
+}
+
+.color-token {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--acid);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.color-hex {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.color-name {
+  font-size: 11px;
+  color: var(--ash);
+}
+
+/* ============================================================
+   TYPOGRAPHY SPECIMENS
+   ============================================================ */
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-5);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.type-meta {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.type-meta-token {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--acid);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.type-meta-detail {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ash);
+  display: block;
+  line-height: 1.6;
+}
+
+.type-specimen { flex: 1; }
+
+/* ============================================================
+   NOTATION SYSTEM
+   ============================================================ */
+.notation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s-2);
+}
+
+.notation-item {
+  padding: var(--s-4);
+  background: #111;
+  border: 1px solid #1f1f1f;
+}
+
+.notation-symbol {
+  font-family: var(--font-mono);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--acid);
+  display: block;
+  margin-bottom: var(--s-3);
+  line-height: 1;
+}
+
+.notation-desc {
+  font-size: 13px;
+  color: var(--ash);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   CARD GRID
+   ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.card {
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-pad);
+  font-family: var(--font-display);
+}
+
+/* Card variants */
+.card--ink    { background: var(--ink); }
+.card--acid   { background: var(--acid); }
+.card--paper  { background: var(--paper); }
+.card--smoke  { background: var(--smoke); }
+
+/* Labels */
+.card-label {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.85vw, 11px);
+  color: var(--ash);
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: auto;
+}
+
+.card-label-bracket {
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+/* Headings within cards */
+.card-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.card-headline--hero { font-size: clamp(44px, 5.5vw, 84px); }
+.card-headline--lg   { font-size: clamp(32px, 4vw, 60px); }
+.card-headline--xl   { font-size: clamp(36px, 5vw, 72px); }
+
+.card-headline--ink   { color: var(--ink); }
+.card-headline--paper { color: var(--paper); }
+.card-headline--acid  { color: var(--acid); }
+
+/* Highlight block */
+.hl {
+  background: var(--acid);
+  color: var(--ink);
+  padding: 0 6px;
+  display: inline;
+  line-height: 1.05;
+}
+
+.hl--hot {
+  background: var(--hot);
+  color: var(--paper);
+}
+
+/* Bullets */
+.card-bullets {
+  list-style: none;
+  margin-top: var(--s-3);
+}
+
+.card-bullets li {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.9vw, 11px);
+  color: var(--paper);
+  padding: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-bullets li::before {
+  content: '+';
+  color: var(--acid);
+  font-weight: 700;
+}
+
+/* Card footer */
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-cta {
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 0.85vw, 11px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--paper);
+  color: var(--paper);
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.card-cta:hover { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+
+.card-cta--dark {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.card-cta--dark:hover { background: var(--ink); color: var(--acid); border-color: var(--ink); }
+
+/* Body copy on cards */
+.card-body {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 1vw, 13px);
+  line-height: 1.5;
+  color: var(--ash);
+  margin-top: var(--s-3);
+}
+
+.card-body--dark { color: #555; }
+
+/* ============================================================
+   SPECIFIC CARD STYLES
+   ============================================================ */
+
+/* --- CARD: HERO --- */
+.card-hero {
+  position: relative;
+}
+.card-hero .card-hero-img {
+  position: absolute;
+  right: -20px;
+  bottom: 0;
+  height: 75%;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.1);
+  opacity: 0.6;
+}
+.card-hero .card-tagline {
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.75vw, 9px);
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: var(--s-3);
+  line-height: 1.6;
+  max-width: 55%;
+}
+
+/* --- CARD: STATEMENT BLACK --- */
+.card-statement .card-headline--hero {
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 0.88;
+}
+
+/* --- CARD: ACID BG --- */
+.card--acid .card-label { color: var(--ink); opacity: 0.5; }
+.card--acid .card-cta { border-color: var(--ink); color: var(--ink); }
+.card--acid .card-cta:hover { background: var(--ink); color: var(--acid); }
+
+/* --- CARD: COUNTDOWN --- */
+.countdown-strip {
+  background: var(--acid);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.7vw, 9px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  margin: var(--s-3) calc(-1 * var(--card-pad));
+  transform: rotate(-2deg);
+  width: calc(100% + 2 * var(--card-pad) + 40px);
+  margin-left: calc(-1 * var(--card-pad) - 20px);
+}
+
+.countdown-strip-inner {
+  display: inline-flex;
+  gap: 24px;
+  animation: ticker 14s linear infinite;
+}
+
+.countdown-nums {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.countdown-block {
+  flex: 1;
+  text-align: center;
+  border: 1px solid #1f1f1f;
+  padding: var(--s-2);
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--paper);
+  display: block;
+  line-height: 1;
+}
+
+.countdown-unit {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+  display: block;
+}
+
+/* --- CARD: LIVE --- */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hot);
+  display: inline-block;
+  margin-left: 6px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.card-live-url {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.9vw, 12px);
+  color: var(--paper);
+  margin-top: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #333;
+  padding: 8px 12px;
+  width: fit-content;
+}
+
+/* --- CARD: SERVICE (light) --- */
+.card--paper .card-label { color: #999; }
+.card--paper .card-label-bracket { color: #999; }
+.service-num {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.85vw, 11px);
+  color: var(--hot);
+  margin-bottom: var(--s-2);
+}
+.service-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: auto;
+  height: 30%;
+}
+.service-img-ph {
+  background: var(--smoke);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.service-img-ph svg { width: 100%; height: 100%; object-fit: cover; }
+
+/* --- CARD: REMINDER --- */
+.card--acid .card-body { color: rgba(13,13,13,0.6); }
+.card--acid .card-label { color: rgba(13,13,13,0.5); }
+.card--acid .card-footer { border-top: 1px solid rgba(13,13,13,0.15); padding-top: var(--s-3); margin-top: var(--s-3); }
+
+.reminder-actions {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+}
+.reminder-icon {
+  font-size: 14px;
+  color: rgba(13,13,13,0.4);
+}
+
+/* --- CARD: TESTIMONIAL --- */
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #222;
+  border: 2px solid var(--acid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--s-3);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.testimonial-quote-mark {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 80px);
+  color: var(--acid);
+  line-height: 0.7;
+  font-weight: 900;
+  margin-bottom: 0;
+}
+
+.testimonial-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(14px, 1.6vw, 20px);
+  color: var(--paper);
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-top: var(--s-2);
+}
+
+.testimonial-text .hl { font-size: inherit; }
+
+.testimonial-stars { color: var(--acid); font-size: 14px; margin-top: var(--s-3); }
+
+.testimonial-byline {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ash);
+  text-transform: uppercase;
+  margin-top: var(--s-2);
+  letter-spacing: 0.06em;
+}
+
+/* --- CARD: CASE STUDY --- */
+.case-photo {
+  flex: 1;
+  background: #1a1a1a;
+  margin: 0 calc(-1 * var(--card-pad));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-photo-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #111 0%, #2a2a2a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+.case-footer-tags {
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.7vw, 9px);
+  color: var(--ash);
+  text-transform: lowercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+/* --- CARD: CTA --- */
+.cta-email {
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 0.75vw, 10px);
+  color: var(--ash);
+  text-transform: lowercase;
+}
+
+/* --- CARD: PODCAST --- */
+.podcast-bg-text {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.podcast-bg-line {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 4.5vw, 60px);
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  line-height: 1;
+  padding: 4px 0;
+}
+
+.podcast-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.podcast-photo {
+  flex: 1;
+  background: #1a1a1a;
+  margin: var(--s-3) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #333;
+}
+
+.podcast-player {
+  background: #111;
+  border: 1px solid #222;
+  padding: 10px 12px;
+  margin-top: var(--s-2);
+}
+
+.podcast-player-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(11px, 1.1vw, 14px);
+  color: var(--paper);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+.podcast-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.podcast-controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.podcast-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.podcast-progress {
+  flex: 1;
+  height: 2px;
+  background: #333;
+  position: relative;
+}
+.podcast-progress-fill {
+  height: 100%;
+  width: 35%;
+  background: var(--acid);
+}
+
+.podcast-times {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--ash);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   COMPONENT PATTERNS ROW
+   ============================================================ */
+.patterns-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+
+.pattern-item {
+  background: #0e0e0e;
+  border: 1px solid #1f1f1f;
+  padding: var(--s-4);
+}
+
+.pattern-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ash);
+  text-transform: lowercase;
+  margin-bottom: var(--s-3);
+}
+
+/* Ticker pattern */
+.ticker-demo {
+  background: var(--acid);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-flex;
+  gap: 32px;
+  animation: ticker 10s linear infinite;
+}
+
+/* CTA Button states */
+.btn-demo-row {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--paper);
+  color: var(--paper);
+  padding: 10px 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  text-decoration: none;
+}
+.btn:hover { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+
+.btn--acid { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+.btn--acid:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+.btn--hot { background: var(--hot); color: var(--paper); border-color: var(--hot); }
+
+/* ============================================================
+   SPACING SECTION
+   ============================================================ */
+.spacing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.spacing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.spacing-bar-wrap {
+  flex: 1;
+}
+
+.spacing-bar {
+  background: var(--acid);
+  height: 8px;
+}
+
+.spacing-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ash);
+  width: 200px;
+  display: flex;
+  gap: var(--s-4);
+  flex-shrink: 0;
+}
+
+.spacing-token { color: var(--acid); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeUp 0.4s ease-out both;
+}
+.card-grid .card:nth-child(1)  { animation-delay: 0.05s; }
+.card-grid .card:nth-child(2)  { animation-delay: 0.10s; }
+.card-grid .card:nth-child(3)  { animation-delay: 0.15s; }
+.card-grid .card:nth-child(4)  { animation-delay: 0.20s; }
+.card-grid .card:nth-child(5)  { animation-delay: 0.25s; }
+.card-grid .card:nth-child(6)  { animation-delay: 0.30s; }
+.card-grid .card:nth-child(7)  { animation-delay: 0.35s; }
+.card-grid .card:nth-child(8)  { animation-delay: 0.40s; }
+.card-grid .card:nth-child(9)  { animation-delay: 0.45s; }
+.card-grid .card:nth-child(10) { animation-delay: 0.50s; }
+.card-grid .card:nth-child(11) { animation-delay: 0.55s; }
+.card-grid .card:nth-child(12) { animation-delay: 0.60s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  :root { --card-pad: 24px; }
+}
+
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .ds-header { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .ds-header-meta { text-align: left; }
+  .color-grid { grid-template-columns: repeat(2, 1fr); }
+  .patterns-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.mt-auto { margin-top: auto; }
+.flex-col { display: flex; flex-direction: column; }
+.gap-2 { gap: var(--s-2); }
+</style>
+</head>
+<body>
+
+<div class="ds-page">
+
+  <!-- ========================================================
+       HEADER
+       ======================================================== -->
+  <header class="ds-header">
+    <div class="ds-header-brand">
+      NOVA STUDIO<span>_</span><br>
+      <span style="font-size:clamp(12px,1.2vw,16px); font-family:var(--font-mono); font-weight:400; color:var(--ash); letter-spacing:0.06em;">
+        //design system v1.0
+      </span>
+    </div>
+    <div class="ds-header-meta">
+      //editorial brutalist<br>
+      //social-first<br>
+      v1.0 — 2026
+    </div>
+  </header>
+
+
+  <!-- ========================================================
+       01. COLOR PALETTE
+       ======================================================== -->
+  <section class="ds-section">
+    <div class="ds-section-label">//01 &nbsp; color palette</div>
+    <h2 class="ds-section-title">Colors</h2>
+
+    <div class="color-grid">
+
+      <div class="color-swatch">
+        <div class="color-swatch-block" style="background:#0D0D0D; border-bottom:1px solid #1f1f1f;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#333;">primary</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-token">--ink</span>
+          <span class="color-hex">#0D0D0D</span>
+          <span class="color-name">Primary background</span>
+        </div>
+      </div>
+
+      <div class="color-swatch">
+        <div class="color-swatch-block" style="background:#FFFFFF; border:1px solid #1f1f1f;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#ccc;">text / alt bg</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-token">--paper</span>
+          <span class="color-hex">#FFFFFF</span>
+          <span class="color-name">Text on dark, alt bg</span>
+        </div>
+      </div>
+
+      <div class="color-swatch">
+        <div class="color-swatch-block" style="background:#CCFF00;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#000;">primary accent</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-token">--acid</span>
+          <span class="color-hex">#CCFF00</span>
+          <span class="color-name">Headlines, highlights, CTAs</span>
+        </div>
+      </div>
+
+      <div class="color-swatch">
+        <div class="color-swatch-block" style="background:#FF1F6E;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#fff;">secondary accent</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-token">--hot</span>
+          <span class="color-hex">#FF1F6E</span>
+          <span class="color-name">Live states, inline emphasis</span>
+        </div>
+      </div>
+
+      <div class="color-swatch">
+        <div class="color-swatch-block" style="background:#F2F2F2; border-bottom:1px solid #e5e5e5;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#999;">surface</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-token">--smoke</span>
+          <span class="color-hex">#F2F2F2</span>
+          <span class="color-name">Service card bg</span>
+        </div>
+      </div>
+
+      <div class="color-swatch">
+        <div class="color-swatch-block" style="background:#999999;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#fff;">muted</span>
+        </div>
+        <div class="color-swatch-info">
+          <span class="color-token">--ash</span>
+          <span class="color-hex">#999999</span>
+          <span class="color-name">Metadata, secondary text</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       02. TYPOGRAPHY
+       ======================================================== -->
+  <section class="ds-section">
+    <div class="ds-section-label">//02 &nbsp; typography</div>
+    <h2 class="ds-section-title">Type</h2>
+
+    <div style="margin-bottom:var(--s-5);">
+      <!-- Hero -->
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-token">--t-hero</span>
+          <span class="type-meta-detail">Barlow Condensed<br>900 · uppercase<br>clamp(64px, 8vw, 120px)</span>
+        </div>
+        <div class="type-specimen">
+          <span style="font-family:var(--font-display);font-weight:900;font-size:var(--t-hero);text-transform:uppercase;letter-spacing:-0.03em;line-height:0.88;color:var(--paper);">
+            BUILT TO SCALE<span style="color:var(--acid);">_</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- XL -->
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-token">--t-xl</span>
+          <span class="type-meta-detail">Barlow Condensed<br>900 · uppercase<br>clamp(44px, 5.5vw, 72px)</span>
+        </div>
+        <div class="type-specimen">
+          <span style="font-family:var(--font-display);font-weight:900;font-size:var(--t-xl);text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;color:var(--paper);">
+            SYSTEM ELEVATED.
+          </span>
+        </div>
+      </div>
+
+      <!-- LG -->
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-token">--t-lg</span>
+          <span class="type-meta-detail">Barlow Condensed<br>800 · uppercase<br>clamp(28px, 3.5vw, 48px)</span>
+        </div>
+        <div class="type-specimen">
+          <span style="font-family:var(--font-display);font-weight:800;font-size:var(--t-lg);text-transform:uppercase;letter-spacing:-0.01em;line-height:0.95;color:var(--paper);">
+            CONTENT CREATION
+          </span>
+        </div>
+      </div>
+
+      <!-- LABEL -->
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-token">--font-mono (label)</span>
+          <span class="type-meta-detail">Space Mono<br>400 · lowercase<br>10–12px</span>
+        </div>
+        <div class="type-specimen">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--acid);">//creative agency</span>
+          &nbsp;&nbsp;&nbsp;
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ash);">[OUR SERVICES]</span>
+          &nbsp;&nbsp;&nbsp;
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--paper);">(LIVE) <span class="live-dot"></span></span>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-token">--t-sm (body)</span>
+          <span class="type-meta-detail">DM Sans<br>400 · sentence case<br>13–16px</span>
+        </div>
+        <div class="type-specimen">
+          <span style="font-family:var(--font-body);font-size:14px;color:var(--ash);line-height:1.6;">
+            We build brand systems that scale. Strategy-first, execution-obsessed, designed to compound over time without losing the edge that made you worth noticing.
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Highlight blocks -->
+    <div style="background:#0e0e0e;border:1px solid #1f1f1f;padding:var(--s-5);">
+      <div class="pattern-label">//highlight blocks — inline emphasis</div>
+      <div style="font-family:var(--font-display);font-weight:900;font-size:var(--t-xl);text-transform:uppercase;letter-spacing:-0.02em;line-height:1.05;color:var(--paper);">
+        YOUR WEBSITE IS YOUR<br>
+        <span class="hl">SYSTEM.</span>
+      </div>
+      <div style="margin-top:var(--s-4);font-family:var(--font-display);font-weight:900;font-size:var(--t-xl);text-transform:uppercase;letter-spacing:-0.02em;line-height:1.05;color:var(--ink);background:var(--acid);display:inline-block;padding:4px 12px;">
+        WE'RE <span class="hl--hot">LIVE.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       03. NOTATION SYSTEM
+       ======================================================== -->
+  <section class="ds-section">
+    <div class="ds-section-label">//03 &nbsp; notation</div>
+    <h2 class="ds-section-title">Notation</h2>
+
+    <div class="notation-grid">
+      <div class="notation-item">
+        <span class="notation-symbol">//</span>
+        <div class="notation-desc">Category label prefix. Always lowercase. Space Mono.<br><br>
+          <code style="color:var(--ash);font-size:10px;">//creative agency<br>//meet the founder<br>//strategy //design</code>
+        </div>
+      </div>
+      <div class="notation-item">
+        <span class="notation-symbol">[ ]</span>
+        <div class="notation-desc">Metadata bracket. Always uppercase. Paired with // label on same line.<br><br>
+          <code style="color:var(--ash);font-size:10px;">[OUR SERVICES]<br>[CLIENT LOVE 001]<br>[LIVE]</code>
+        </div>
+      </div>
+      <div class="notation-item">
+        <span class="notation-symbol">_</span>
+        <div class="notation-desc">Brand name underscore suffix. Applied to the brand name at display scale only.<br><br>
+          <code style="color:var(--ash);font-size:10px;">NOVA STUDIO_<br>ASTRA STUDIO_</code>
+        </div>
+      </div>
+      <div class="notation-item">
+        <span class="notation-symbol">→ ↗</span>
+        <div class="notation-desc">Navigation arrows. → for internal CTA. ↗ for external URL.<br><br>
+          <code style="color:var(--ash);font-size:10px;">LET'S WORK TOGETHER →<br>WWW.NOVA.ORG ↗</code>
+        </div>
+      </div>
+      <div class="notation-item">
+        <span class="notation-symbol">✦</span>
+        <div class="notation-desc">Decorative sparkle. Used sparingly on hero cards and announcement pieces only.</div>
+      </div>
+      <div class="notation-item">
+        <span class="notation-symbol">+</span>
+        <div class="notation-desc">Bullet list marker. Replaces conventional dots or dashes. Color: --acid.<br><br>
+          <code style="color:var(--ash);font-size:10px;">+ Brand systems<br>+ Web strategy<br>+ Content architecture</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       04. COMPONENT CARDS
+       ======================================================== -->
+  <section class="ds-section">
+    <div class="ds-section-label">//04 &nbsp; components</div>
+    <h2 class="ds-section-title">Cards</h2>
+
+    <div class="card-grid">
+
+      <!-- ---- 1. HERO ---- -->
+      <div class="card card--ink">
+        <div class="card-label">
+          <span>//creative agency</span>
+          <span style="color:var(--acid);">✦</span>
+        </div>
+        <div style="margin-top:var(--s-3);">
+          <div class="card-headline card-headline--hero card-headline--paper">NOVA<br>STUDIO<span style="color:var(--acid);">_</span></div>
+        </div>
+        <ul class="card-bullets">
+          <li>Brand systems</li>
+          <li>Web strategy</li>
+          <li>Content architecture</li>
+        </ul>
+        <p class="card-tagline">DISMANTLING CONVENTIONAL<br>AESTHETICS TO REBUILD RESILIENT<br>ECOSYSTEMS.</p>
+      </div>
+
+      <!-- ---- 2. FOUNDER ---- -->
+      <div class="card card--ink" style="background:linear-gradient(to bottom, #0d0d0d 40%, #1a1a1a);">
+        <div class="card-label">
+          <span>//meet the founder</span>
+        </div>
+        <div style="margin-top:var(--s-2);">
+          <div class="card-headline card-headline--hero card-headline--paper" style="font-size:clamp(44px,5.5vw,72px);">MY<br><span class="hl">STORY</span></div>
+        </div>
+        <p class="card-body" style="margin-top:var(--s-3);">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <div class="card-footer" style="margin-top:var(--s-4);">
+          <a class="card-cta">LET'S WORK TOGETHER →</a>
+        </div>
+      </div>
+
+      <!-- ---- 3. STATEMENT (PAPER ON ACID) ---- -->
+      <div class="card card--ink">
+        <div class="card-label">
+          <span>//strategy //design //development</span>
+          <span style="color:var(--hot);">NOVA STUDIO_</span>
+        </div>
+        <div style="margin-top:auto; margin-bottom:var(--s-2);">
+          <div class="card-headline card-headline--hero card-headline--paper" style="font-size:clamp(36px,5vw,66px);">
+            SYSTEM<br>BUILT.<br><span class="hl">BRAND<br>ELEVATED.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- 4. COUNTDOWN ---- -->
+      <div class="card card--paper">
+        <div class="card-label card-label--dark" style="color:#999;">
+          <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(32px,4.5vw,60px);color:var(--ink);text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;">NEW<br><span class="hl">WEBSITE.</span></div>
+
+        <div class="countdown-strip">
+          <div class="countdown-strip-inner">
+            <span>COMING SOON ✦</span><span>COMING SOON ✦</span>
+            <span>COMING SOON ✦</span><span>COMING SOON ✦</span>
+            <span>COMING SOON ✦</span><span>COMING SOON ✦</span>
+          </div>
+        </div>
+
+        <div style="flex:1;background:var(--smoke);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#bbb;margin:0 calc(-1*var(--card-pad));">
+          [device mockup]
+        </div>
+
+        <div class="countdown-nums" style="margin-top:var(--s-3);">
+          <div class="countdown-block">
+            <span class="countdown-num">4</span>
+            <span class="countdown-unit">days</span>
+          </div>
+          <div class="countdown-block">
+            <span class="countdown-num">24</span>
+            <span class="countdown-unit">hours</span>
+          </div>
+          <div class="countdown-block">
+            <span class="countdown-num">33</span>
+            <span class="countdown-unit">minutes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- 5. LIVE ---- -->
+      <div class="card card--ink">
+        <div class="card-label">
+          <span>NOVA STUDIO_</span>
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--paper);">(LIVE) <span class="live-dot"></span></span>
+        </div>
+        <div style="margin-top:var(--s-3);">
+          <div class="card-headline card-headline--paper" style="font-size:clamp(36px,5vw,62px);">
+            WE'RE <span class="hl--hot">LIVE.</span>
+          </div>
+        </div>
+        <div class="card-live-url">
+          WWW.NOVA.ORG <span style="color:var(--acid);">↗</span>
+        </div>
+        <div style="flex:1;"></div>
+        <div class="ticker-demo" style="margin:0 calc(-1*var(--card-pad));">
+          <div class="ticker-inner">
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- 6. SERVICE (light) ---- -->
+      <div class="card card--paper flex-col">
+        <div class="card-label" style="color:#999;">
+          <span>NOVA STUDIO_</span>
+          <span class="card-label-bracket">[OUR SERVICES]</span>
+        </div>
+        <div class="service-num">//SERV.02</div>
+        <div class="card-headline card-headline--ink" style="font-size:clamp(32px,4.5vw,56px);">CONTENT<br>CREATION</div>
+        <p class="card-body card-body--dark">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore aliqua.</p>
+        <div class="service-imgs">
+          <div class="service-img-ph" style="background:#e0e0e0;"></div>
+          <div class="service-img-ph" style="background:#d0d0d0;"></div>
+          <div class="service-img-ph" style="background:#c8c8c8;"></div>
+          <div class="service-img-ph" style="background:#b8b8b8;"></div>
+        </div>
+      </div>
+
+      <!-- ---- 7. REMINDER (acid bg) ---- -->
+      <div class="card card--acid flex-col">
+        <div class="card-label" style="color:rgba(13,13,13,0.5);">
+          <span>//reminder</span>
+        </div>
+        <div style="margin-top:var(--s-3);flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <div class="card-headline card-headline--ink" style="font-size:clamp(40px,5.5vw,68px);">
+            YOUR<br>WEBSITE<br>IS YOUR<br><span style="background:var(--ink);color:var(--acid);padding:0 6px;">SYSTEM.</span>
+          </div>
+          <p class="card-body" style="color:rgba(13,13,13,0.6);margin-top:var(--s-3);">MAKE IT WORK FOR YOU.</p>
+        </div>
+        <div class="card-footer" style="border-top:1px solid rgba(13,13,13,0.15);padding-top:var(--s-3);">
+          <div class="reminder-actions">
+            <span class="reminder-icon">♡</span>
+            <span class="reminder-icon">◻</span>
+            <span class="reminder-icon">⊳</span>
+          </div>
+          <span class="reminder-icon">⊡</span>
+        </div>
+      </div>
+
+      <!-- ---- 8. TESTIMONIAL ---- -->
+      <div class="card card--ink flex-col">
+        <div class="card-label">
+          <span>//review</span>
+          <span class="card-label-bracket">[CLIENT LOVE 001]</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-3);">
+          <div class="testimonial-avatar">
+            <span style="font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--acid);">L</span>
+          </div>
+        </div>
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">
+          THE TEAM TOOK OUR VISION AND TURNED IT INTO A <span class="hl">POWERFUL DIGITAL SYSTEM</span> THAT TRULY REPRESENTS OUR BRAND
+        </p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-byline">LARA D. &nbsp;·&nbsp; FOUNDER, WILD STUDIO</div>
+      </div>
+
+      <!-- ---- 9. CASE STUDY ---- -->
+      <div class="card card--ink flex-col">
+        <div class="card-label">
+          <span>//case study</span>
+          <span class="card-label-bracket">[ASTRA STUDIO]</span>
+        </div>
+        <div class="case-photo" style="flex:1;margin:var(--s-3) calc(-1*var(--card-pad));background:#111;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#333;">
+          [portrait]
+        </div>
+        <div style="margin-top:var(--s-3);">
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--ash);text-transform:uppercase;margin-bottom:var(--s-2);">THE INSANE TRANSFORMATION OF</div>
+          <div class="card-headline card-headline--paper" style="font-size:clamp(32px,4.5vw,54px);">
+            <span class="hl">ASTRA<br>STUDIO</span>
+          </div>
+        </div>
+        <div class="case-footer-tags" style="margin-top:var(--s-3);">
+          <span>//strategy //design //development</span>
+          <span style="background:var(--acid);color:var(--ink);padding:6px 10px;font-weight:700;">→</span>
+        </div>
+      </div>
+
+      <!-- ---- 10. CTA ---- -->
+      <div class="card card--ink flex-col">
+        <div class="card-label">
+          <span>//let's build</span>
+          <span class="cta-email">hello@novastudio.org</span>
+        </div>
+        <div style="margin-top:var(--s-3);">
+          <p style="font-family:var(--font-mono);font-size:clamp(9px,0.9vw,12px);color:var(--ash);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:var(--s-2);">GOT A PROJECT ON THE DESK?</p>
+          <div class="card-headline card-headline--acid" style="font-size:clamp(44px,6vw,80px);">START A<br>BRIEF.</div>
+        </div>
+        <div style="flex:1;background:#111;margin:var(--s-3) calc(-1*var(--card-pad));display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#333;">[image]</div>
+        <div class="card-footer" style="margin-top:var(--s-3);">
+          <a class="card-cta">LET'S WORK TOGETHER →</a>
+        </div>
+      </div>
+
+      <!-- ---- 11. PODCAST ---- -->
+      <div class="card card--ink" style="position:relative;overflow:hidden;">
+        <div class="podcast-bg-text">
+          <div class="podcast-bg-line">NEW EPISODE NEW EPISODE NEW EPISODE</div>
+          <div class="podcast-bg-line">NEW EPISODE NEW EPISODE NEW EPISODE</div>
+          <div class="podcast-bg-line">NEW EPISODE NEW EPISODE NEW EPISODE</div>
+          <div class="podcast-bg-line">NEW EPISODE NEW EPISODE NEW EPISODE</div>
+          <div class="podcast-bg-line">NEW EPISODE NEW EPISODE NEW EPISODE</div>
+          <div class="podcast-bg-line">NEW EPISODE NEW EPISODE NEW EPISODE</div>
+        </div>
+        <div class="podcast-inner" style="position:relative;z-index:2;">
+          <div class="card-label">
+            <span>//new episode</span>
+          </div>
+          <div class="podcast-photo" style="flex:1;margin:var(--s-2) 0;background:#0a0a0a;border:1px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#333;">[photo]</div>
+          <div class="podcast-player">
+            <div class="podcast-player-title">HOW WE REBUILT A BRAND IN TWO WEEKS</div>
+            <div class="podcast-player-bar">
+              <div class="podcast-controls">
+                <div class="podcast-btn">⏮</div>
+                <div class="podcast-btn" style="background:var(--acid);font-size:9px;">▶</div>
+                <div class="podcast-btn">⏭</div>
+              </div>
+              <div class="podcast-progress">
+                <div class="podcast-progress-fill"></div>
+              </div>
+              <div class="podcast-times">4:00 / 12:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- 12. BRAND INSPO ---- -->
+      <div class="card card--paper flex-col">
+        <div style="margin-top:var(--s-3);">
+          <div class="card-headline card-headline--ink" style="font-size:clamp(40px,5.5vw,68px);">ASTRA<br>STUDIO</div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:#999;margin-top:var(--s-3);text-transform:uppercase;letter-spacing:0.04em;">WEBSITE INSPO</div>
+        <div style="flex:1;background:var(--smoke);margin:var(--s-3) calc(-1*var(--card-pad));display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#bbb;">[laptop mockup]</div>
+        <div class="card-footer" style="margin-top:var(--s-3);">
+          <span style="font-family:var(--font-mono);font-size:10px;color:#999;">
+            //strategic ux\ui &nbsp; //modern design
+          </span>
+        </div>
+      </div>
+
+    </div><!-- /card-grid -->
+  </section>
+
+
+  <!-- ========================================================
+       05. PATTERNS
+       ======================================================== -->
+  <section class="ds-section">
+    <div class="ds-section-label">//05 &nbsp; patterns</div>
+    <h2 class="ds-section-title">Patterns</h2>
+
+    <div class="patterns-grid">
+
+      <!-- Ticker -->
+      <div class="pattern-item">
+        <div class="pattern-label">//ticker strip — use for announcements, teasers</div>
+        <div class="ticker-demo">
+          <div class="ticker-inner">
+            <span>COMING SOON ✦</span><span>NEW WEBSITE ✦</span>
+            <span>COMING SOON ✦</span><span>NEW WEBSITE ✦</span>
+            <span>COMING SOON ✦</span><span>NEW WEBSITE ✦</span>
+          </div>
+        </div>
+        <div style="height:var(--s-3);"></div>
+        <div class="ticker-demo" style="background:var(--ink);color:var(--acid);border:1px solid var(--acid);">
+          <div class="ticker-inner">
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+            <span>CHECK OUR NEW WEBSITE ✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="pattern-item">
+        <div class="pattern-label">//buttons — ctaStates</div>
+        <div class="btn-demo-row">
+          <a class="btn">DEFAULT →</a>
+          <a class="btn btn--acid">ACTIVE →</a>
+          <a class="btn btn--hot">LIVE ●</a>
+        </div>
+        <div style="height:var(--s-3);"></div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--ash);">
+          All buttons: Space Mono · uppercase · letter-spaced · sharp corners
+        </div>
+      </div>
+
+      <!-- Headline with highlight -->
+      <div class="pattern-item" style="grid-column:1/-1;">
+        <div class="pattern-label">//headline highlight — text emphasis patterns</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s-4);">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--ash);margin-bottom:var(--s-2);">//acid block on ink</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,3vw,40px);text-transform:uppercase;letter-spacing:-0.02em;line-height:0.95;color:var(--paper);">
+              YOUR<br><span class="hl">SYSTEM.</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--ash);margin-bottom:var(--s-2);">//hot block on ink</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,3vw,40px);text-transform:uppercase;letter-spacing:-0.02em;line-height:0.95;color:var(--paper);">
+              WE'RE <span class="hl--hot">LIVE.</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:9px;color:var(--ash);margin-bottom:var(--s-2);">//ink block on acid bg</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(24px,3vw,40px);text-transform:uppercase;letter-spacing:-0.02em;line-height:0.95;color:var(--ink);">
+              START A<br><span style="background:var(--ink);color:var(--acid);padding:0 6px;">BRIEF.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       06. SPACING
+       ======================================================== -->
+  <section class="ds-section">
+    <div class="ds-section-label">//06 &nbsp; spacing</div>
+    <h2 class="ds-section-title">Spacing</h2>
+
+    <div class="spacing-grid">
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-1</span> &nbsp; 4px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:4px;"></div></div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-2</span> &nbsp; 8px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:8px;"></div></div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-3</span> &nbsp; 16px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:16px;"></div></div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-4</span> &nbsp; 24px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:24px;"></div></div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-5</span> &nbsp; 40px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:40px;"></div></div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-6</span> &nbsp; 64px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:64px;"></div></div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-meta"><span class="spacing-token">--s-7</span> &nbsp; 96px</div>
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:96px;"></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer style="border-top:1px solid #1f1f1f;padding-top:var(--s-5);display:flex;justify-content:space-between;align-items:flex-end;margin-top:var(--s-7);">
+    <div>
+      <div style="font-family:var(--font-display);font-weight:900;font-size:32px;text-transform:uppercase;color:var(--paper);letter-spacing:-0.02em;">NOVA STUDIO<span style="color:var(--acid);">_</span></div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--ash);margin-top:var(--s-2);">
+        //design system &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; 2026
+      </div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--ash);text-align:right;line-height:1.8;">
+      Barlow Condensed &nbsp;/&nbsp; Space Mono &nbsp;/&nbsp; DM Sans<br>
+      --ink · --paper · --acid · --hot · --smoke · --ash
+    </div>
+  </footer>
+
+</div><!-- /ds-page -->
+
+</body>
+</html>
