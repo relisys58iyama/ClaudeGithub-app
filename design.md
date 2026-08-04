@@ -30,7 +30,7 @@ Type scale (fluid, clamp-based):
 ## Notation system
 - `//` — category label prefix. Always lowercase. e.g. `//creative agency`
 - `[ ]` — metadata bracket. Always uppercase. Paired with a `//` label on the same line. e.g. `[OUR SERVICES]`
-- `_` — underscore suffix on brand name, display scale only. e.g. `NOVA STUDIO_`
+- `_` — underscore suffix on brand name, display scale only. e.g. `BUILD ROOM_`
 - `→` — internal CTA arrow
 - `↗` — external URL arrow
 - `✦` — decorative sparkle, used sparingly, hero/announcement pieces only
