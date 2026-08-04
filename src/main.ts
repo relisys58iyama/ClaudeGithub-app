@@ -7,7 +7,7 @@ import '@fontsource/archivo/700.css'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { HeroOrbit } from './heroOrbit'
+import { FrameScrubber } from './frameScrubber'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -56,8 +56,8 @@ function initHero() {
   const heroSection = document.getElementById('hero')
   if (!canvas || !pin || !heroSection) return
 
-  const orbit = new HeroOrbit(canvas)
-  orbit.load()
+  const orbit = new FrameScrubber(canvas)
+  orbit.load('hero')
 
   ScrollTrigger.create({
     trigger: heroSection,
@@ -151,20 +151,13 @@ function initHero() {
 function initPillars() {
   const section = document.getElementById('pillars')
   const pin = document.getElementById('pillars-pin')
-  if (!section || !pin) return
+  const canvas = document.getElementById('builder-canvas') as HTMLCanvasElement | null
+  if (!section || !pin || !canvas) return
 
   gsap.set('.pillar-line', { opacity: 0, y: 24 })
 
-  gsap.to('#builder-bg', {
-    scrollTrigger: {
-      trigger: section,
-      start: 'top bottom',
-      end: 'bottom top',
-      scrub: true,
-    },
-    scale: 1.18,
-    ease: 'none',
-  })
+  const builder = new FrameScrubber(canvas)
+  builder.load('builder')
 
   ScrollTrigger.create({
     trigger: section,
@@ -173,6 +166,7 @@ function initPillars() {
     pin,
     pinSpacing: true,
     scrub: true,
+    onUpdate: (self) => builder.setProgress(self.progress),
     animation: gsap.timeline().to('.pillar-line[data-pillar="1"]', { opacity: 1, y: 0, duration: 1 })
       .to('.pillar-line[data-pillar="1"]', { opacity: 0.25, duration: 0.6 }, '+=0.4')
       .to('.pillar-line[data-pillar="2"]', { opacity: 1, y: 0, duration: 1 }, '<')
@@ -186,18 +180,18 @@ function initPillars() {
 // ---------------------------------------------------------------------------
 function initWork() {
   const section = document.getElementById('work')
-  if (!section) return
+  const canvas = document.getElementById('closer-canvas') as HTMLCanvasElement | null
+  if (!section || !canvas) return
 
-  gsap.to('#closer-bg', {
-    scrollTrigger: {
-      trigger: section,
-      start: 'top bottom',
-      end: 'bottom top',
-      scrub: true,
-    },
-    scale: 1.12,
-    xPercent: -4,
-    ease: 'none',
+  const closer = new FrameScrubber(canvas)
+  closer.load('closer')
+
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top bottom',
+    end: 'bottom top',
+    scrub: true,
+    onUpdate: (self) => closer.setProgress(self.progress),
   })
 
   const cards = gsap.utils.toArray<HTMLElement>('.work-card')
