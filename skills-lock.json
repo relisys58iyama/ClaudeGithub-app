@@ -199,6 +199,12 @@
       "skillPath": "skills/figma/SKILL.md",
       "computedHash": "4f79c3c1e4f8aec5c55ed8a575d34bc1098b3e4652a50d521a49e15fdb6383b2"
     },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "computedHash": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"
+    },
     "free-tools": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
